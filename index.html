@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>AL20 TikTok AI Auto Reply</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">A20</div><div><b>AL20 TIKTOK AI</b><small>AUTO REPLY SYSTEM</small></div></div>
+      <nav>
+        <a class="nav active" href="#overview">▦ <span>Dashboard</span></a>
+        <a class="nav" href="#accounts">◎ <span>Kelola Akun</span></a>
+        <a class="nav" href="#comments">▤ <span>Komentar</span></a>
+        <a class="nav" href="#settings">✧ <span>Pengaturan AI</span></a>
+        <a class="nav" href="#activity">◷ <span>Riwayat Aktivitas</span></a>
+      </nav>
+      <div class="side-note"><span class="dot"></span> Dashboard siap diuji<br><small>Mode simulasi, belum mengirim komentar.</small></div>
+      <div class="side-foot">AL20 Developer · 2026</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><small class="eyebrow">WORKSPACE / TIKTOK AUTOMATION</small><h1>Dashboard</h1></div>
+        <div class="top-right"><span class="status"><i></i> DEMO MODE</span><div class="avatar">A</div></div>
+      </header>
+
+      <section id="overview" class="hero">
+        <div><span class="eyebrow light">YOUR AI ASSISTANT</span><h2>Kelola komentar.<br><em>Biarkan AI membantu.</em></h2>
+        <p>AL20 membaca komentar yang tersedia melalui integrasi resmi, menyusun balasan kontekstual, dan mencatat aktivitasnya.</p>
+        <a class="button primary" href="#accounts">Atur akun <b>→</b></a></div>
+        <div class="orb"><div class="orb-inner">AI<span>AL20</span></div></div>
+      </section>
+
+      <section class="stats">
+        <article class="stat"><span>Akun terhubung</span><strong id="accountCount">0 <small>/ 2</small></strong><small>Personal + Business</small></article>
+        <article class="stat"><span>Komentar diproses</span><strong id="processedCount">0</strong><small>Dalam sesi ini</small></article>
+        <article class="stat"><span>Balasan terkirim</span><strong id="sentCount">0</strong><small>Demo: tidak ada pengiriman nyata</small></article>
+        <article class="stat"><span>Status AI</span><strong class="state" id="aiStatus">SIAP</strong><small>Menunggu konfigurasi API</small></article>
+      </section>
+
+      <section id="accounts" class="panel">
+        <div class="section-head"><div><span class="eyebrow">ACCOUNT CENTER</span><h3>Kelola akun TikTok</h3></div><span class="tag">2 slot akun</span></div>
+        <div class="account-grid">
+          <article class="account-card"><div class="account-symbol">P</div><div class="account-info"><b>Akun Personal</b><small id="personalState">Belum terhubung</small></div><span class="pill muted">PERSONAL</span></article>
+          <article class="account-card"><div class="account-symbol business">B</div><div class="account-info"><b>Akun Business</b><small id="businessState">Belum terhubung</small></div><span class="pill blue">BUSINESS</span></article>
+        </div>
+        <div class="notice"><b>Perlu diketahui:</b> Login TikTok biasa tidak otomatis memberikan izin membaca/membalas komentar. Fitur komentar memerlukan produk, cakupan izin, dan persetujuan TikTok yang sesuai. Jangan masukkan password TikTok di sini.</div>
+        <div class="actions"><a class="button outline" href="https://developers.tiktok.com/" target="_blank" rel="noreferrer">TikTok Developer ↗</a><button id="checkConfig" class="button secondary">Periksa konfigurasi server</button></div>
+        <p id="configResult" class="inline-result" aria-live="polite"></p>
+      </section>
+
+      <section id="comments" class="panel">
+        <div class="section-head"><div><span class="eyebrow">AI PLAYGROUND</span><h3>Uji balasan komentar</h3></div><span class="pill green">SIMULASI</span></div>
+        <label for="commentInput">Masukkan contoh komentar</label>
+        <textarea id="commentInput" rows="3" placeholder="Contoh: Bang, kapan upload video berikutnya?"></textarea>
+        <div class="test-controls"><select id="tone"><option value="natural">Natural / santai</option><option value="friendly">Ramah</option><option value="short">Singkat</option></select><button id="generate" class="button primary">✧ Buat balasan AI</button></div>
+        <div class="reply-box"><small>HASIL SARAN BALASAN</small><p id="replyOutput">Balasan AI akan muncul di sini.</p><button id="copyReply" class="button tiny" disabled>Salin balasan</button></div>
+        <p class="muted-text">Pengujian ini hanya menghasilkan teks. Tombol ini tidak memposting atau membalas komentar TikTok.</p>
+      </section>
+
+      <section id="settings" class="panel">
+        <div class="section-head"><div><span class="eyebrow">AUTOMATION RULES</span><h3>Pengaturan AI</h3></div></div>
+        <div class="setting-row"><div><b>Mode auto-reply</b><small>Pengiriman nyata tetap nonaktif sampai API resmi dan izin disiapkan.</small></div><label class="switch"><input id="autoMode" type="checkbox"><span></span></label></div>
+        <div class="setting-row"><div><b>Gaya bahasa</b><small>Bahasa Indonesia yang wajar, tidak kaku, sesuai konteks.</small></div><span class="tag">Natural</span></div>
+        <div class="setting-row"><div><b>Perlindungan spam</b><small>Mencegah balasan berulang untuk komentar yang sama.</small></div><span class="pill green">Aktif (rancangan)</span></div>
+        <div class="notice warning">Sakelar auto-reply di dashboard ini hanya menyimpan pilihan UI. Ia belum mengaktifkan pengiriman komentar ke TikTok.</div>
+      </section>
+
+      <section id="activity" class="panel">
+        <div class="section-head"><div><span class="eyebrow">ACTIVITY LOG</span><h3>Riwayat aktivitas</h3></div><button id="clearLog" class="button tiny outline">Bersihkan</button></div>
+        <div id="activityList" class="empty">Belum ada aktivitas. Coba generator balasan di atas.</div>
+      </section>
+      <footer>AL20 TikTok AI · Prototype dashboard · Jangan bagikan API key atau token.</footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
